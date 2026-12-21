@@ -69,7 +69,7 @@ uv tool install --from . mypy-diff
 
 Requirements:
 
-- Python 3.12+
+- Python 3.11+
 - **mypy 1.11+** in the project you are checking — that is the first release with
   `--output=json`, the only format `mypy-diff` parses
 - **jj 0.28+** (for `mypy-diff-jj`) or **git 2.25+** (for `mypy-diff-git`)

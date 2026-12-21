@@ -20,6 +20,7 @@ import difflib
 import re
 from collections import defaultdict
 from collections.abc import Callable, Iterable, Sequence
+from typing import TypeVar
 
 from .models import DiffResult, MypyMessage, RevisionInfo, Severity
 
@@ -376,7 +377,10 @@ def _content_key(message: MypyMessage) -> tuple[str, str]:
     return (message.code or "", normalise_message(message.message))
 
 
-def _index_by[K](
+K = TypeVar("K")
+
+
+def _index_by(
     messages: Iterable[MypyMessage], key: Callable[[MypyMessage], K]
 ) -> dict[K, list[MypyMessage]]:
     """Bucket messages by key, preserving order within each bucket."""
@@ -386,14 +390,14 @@ def _index_by[K](
     return index
 
 
-def _pop[K](index: dict[K, list[MypyMessage]], key: K) -> MypyMessage | None:
+def _pop(index: dict[K, list[MypyMessage]], key: K) -> MypyMessage | None:
     bucket = index.get(key)
     if not bucket:
         return None
     return bucket.pop(0)
 
 
-def _pop_nearest[K](
+def _pop_nearest(
     index: dict[K, list[MypyMessage]], key: K, column: int | None
 ) -> MypyMessage | None:
     """Like :func:`_pop`, but prefer the candidate closest to ``column``.
@@ -409,5 +413,5 @@ def _pop_nearest[K](
     return best
 
 
-def _flatten[K](index: dict[K, list[MypyMessage]]) -> list[MypyMessage]:
+def _flatten(index: dict[K, list[MypyMessage]]) -> list[MypyMessage]:
     return [message for bucket in index.values() for message in bucket]

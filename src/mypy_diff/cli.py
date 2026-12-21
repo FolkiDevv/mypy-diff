@@ -22,7 +22,7 @@ from collections.abc import Iterable, Mapping
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, TypeVar
 
 import typer
 from rich.console import Console
@@ -742,7 +742,10 @@ def _resolve_target(
     return backend.snapshot() if isolated else backend.working_copy()
 
 
-def _first[T](*choices: T | None) -> T:
+T = TypeVar("T")
+
+
+def _first(*choices: T | None) -> T:
     """The first choice that is set: command line, then config file, then built-in default."""
     for choice in choices:
         if choice is not None:
